@@ -3,13 +3,13 @@
 Aplicativo web de flashcards com **repetição espaçada** (algoritmo SM-2, no estilo do Anki),
 gerado a partir dos slides e listas de exercícios de três disciplinas da UFF.
 
-**939 cartões**, organizados por matéria → aula. Algumas aulas também têm um **resumo em
+**970 cartões**, organizados por matéria → aula. Algumas aulas também têm um **resumo em
 linguagem simples**, com exemplos do dia a dia, na aba **Resumos** (veja [abaixo](#resumos-das-aulas)).
 
 | Matéria | Código | Aulas | Cartões | Resumos |
 |---|---|---|---|---|
 | Gerência de Projetos e Manutenção de Software | TCC00363 | 17 | 358 | Aulas 8 a 14 |
-| Redes de Computadores para Sistemas de Informação | TCC00359 | 12 | 256 | 8 aulas (slides) |
+| Redes de Computadores para Sistemas de Informação | TCC00359 | 13 | 287 | 8 aulas (slides) e 3 páginas de exercícios |
 | Projeto de Software | TCC00338 | 7 | 325 | 7 (todas as aulas) |
 
 ## Como funciona
@@ -48,8 +48,8 @@ Hoje há resumos das **aulas 8 a 14 de GPMS**: Git (aula 8), Gerência de Config
 Manutenção de Software (aulas 12 e 13) e a **revisão da aula 14**, que é uma página de perguntas e respostas
 com os 20 exercícios resolvidos (os slides trazem só os enunciados; as respostas são resolução própria).
 
-Em **Redes** há resumo das 8 aulas de slides: aulas 1–3, 4–5, 6, 7, 8–10, 11–14, 15 e 16. As duas listas do
-Kurose (caps. 1 e 2) e as listas de **Endereçamento** e de **Camada de rede** (exercícios 1 a 13, resolvidos) ficam só como cartões. Os resumos foram escritos a partir do texto dos slides de cada aula.
+Em **Redes** há resumo das 8 aulas de slides: aulas 1–3, 4–5, 6, 7, 8–10, 11–14, 15 e 16.
+Os resumos das aulas foram escritos a partir do texto dos slides. Há também **3 páginas de perguntas e respostas**, montadas pelo app a partir dos próprios cartões: os exercícios sugeridos do **capítulo 4 do Kurose** (6ª ed.), a lista de **Endereçamento** e a lista de **Camada de rede** (exercícios 1 a 13). As respostas são resolução própria. Kurose caps. 1 e 2 ficam só como cartões.
 
 Em **Projeto de Software** há resumo das 7 aulas: **Arquitetura 1** (requisitos arquiteturais, cenários de
 qualidade, ISO 25010, táticas), **Arquitetura 2** (estilos, trade-offs, visões 4+1, ADRs e o
@@ -164,7 +164,7 @@ Basta abrir o `index.html` no navegador — não há build nem dependências al�
 index.html            estrutura da página
 css/style.css         estilos (mobile first, tema claro/escuro)
 js/data-gpms.js       358 cartões de GPMS
-js/data-redes.js      256 cartões de Redes
+js/data-redes.js      287 cartões de Redes
 js/data-projeto.js    325 cartões de Projeto de Software (Arquitetura, SOLID 1 e 2, exercícios, Frameworks, GoF)
 js/resumos-gpms.js    resumos em linguagem simples das aulas de GPMS
 js/resumos-redes.js   resumos em linguagem simples das aulas de Redes

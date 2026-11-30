@@ -1121,3 +1121,31 @@ Teste de envio de correio.</pre>
 
 /*__FIM__*/
 };
+
+/* Páginas de perguntas e respostas (exercícios): montadas a partir dos próprios
+   cartões de data-redes.js, para não repetir o texto. Corrigir o cartão corrige a página. */
+[
+  { id: "redes-k4",
+    resumo: "Os exercícios sugeridos do capítulo 4 do Kurose, de revisão e problemas, cada um com a pergunta e a resposta explicada.",
+    intro: "Exercícios sugeridos do <b>capítulo 4</b> (6ª edição): revisão R2, R3, R8 a R13, R16, R17 e R23; problemas P4, P6, P10 a P13, P15, P17, P19, P20, P23, P28, P30 e P34. O que as figuras do livro mostram está descrito em texto." },
+  { id: "redes-l1",
+    resumo: "A lista de endereçamento IP resolvida passo a passo: classes, máscaras, sub-redes e broadcast.",
+    intro: "Lista de exercícios sobre <b>endereçamento</b> (exercícios 1 a 6)." },
+  { id: "redes-l2",
+    resumo: "A lista de revisão da camada de rede até o exercício 13: IP, CIDR, opções, fragmentação, ICMP, Bellman-Ford e RIP.",
+    intro: "Lista de revisão da <b>camada de rede</b>, até o exercício 13. Os exercícios <b>3, 5 e 6</b> são os 1, 2 e 3 da lista de <b>Endereçamento</b> e estão na página dela." }
+].forEach(({ id, resumo, intro }) => {
+  const aula = REDES.lessons.find(l => l.id === id);
+  if (!aula) return;
+  const itens = aula.cards.map(c => {
+    // a pergunta começa com o número do exercício em negrito: "<b>R2.</b> ..."
+    const m = c.q.match(/^<b>(.*?)\.<\/b>(?:<br>|\s)*([\s\S]*)$/);
+    return `<h4>${m ? m[1] : c.t}</h4><p><i>${m ? m[2] : c.q}</i></p><div style="margin:0 0 14px">${c.a}</div>`;
+  }).join("");
+  RESUMOS_REDES[id] = {
+    resumo,
+    html: `<h3>Sobre esta página</h3><p>${intro}</p>
+<div class="dica">As respostas são <b>resolução própria</b>, não o gabarito do professor.</div>
+<h3>Perguntas e respostas</h3>${itens}`
+  };
+});
