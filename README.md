@@ -67,6 +67,30 @@ própria, e o código do exercício em duplas de SRP + OCP e o da loja (SOLID 2)
 refinamento do SRP por "ator", o formato de ADR de Nygard, a ordem de 2011 → 2023 da ISO 25010, o exemplo
 Quadrado × Retângulo e o projeto por contrato no LSP, DIP × injeção de dependência, o Template Method nos hot spots, a ligação do Singleton com o DIP, o exemplo de Magic Number).
 
+## Múltipla escolha
+
+Os exercícios de **camada de transporte e de rede** em Redes também têm um modo de **múltipla escolha**
+(65 questões): Kurose 3 (23), Kurose 4 (19), Endereçamento (9) e Camada de rede (14).
+
+- Em cada uma dessas aulas aparece o botão **🎯 Múltipla escolha**; no topo da matéria há
+  **🎯 Múltipla escolha · todos os exercícios**, que mistura as quatro listas
+- Ao clicar numa alternativa, a certa fica verde, a escolhida (se errada) fica vermelha e aparece a
+  **explicação** da resposta. Depois é só ir para a **Próxima**
+- A lista **não acaba**: ao chegar ao fim, embaralha de novo e começa outra rodada
+- Questão errada **volta 3 questões depois** (marcada como “De novo”), para fixar
+- A ordem das alternativas muda a cada vez
+- Teclado: **1–4** ou **A–D** escolhem, **Enter/espaço** vai para a próxima, **Esc** encerra
+- O placar (acertos, erros, sequência) vale só para a sessão; não mexe no progresso dos cartões
+
+As questões ficam em `js/quiz-redes.js`, montadas a partir das respostas dos cartões:
+
+```js
+{t:"R15", q:"Enunciado em <b>HTML</b>", ok:"alternativa certa",
+ no:["errada 1","errada 2","errada 3"], ex:"explicação mostrada depois de responder"}
+```
+
+Como as alternativas são embaralhadas, não use “todas as anteriores”.
+
 ## Progresso (sem banco de dados)
 
 O progresso é gravado em **JSON no `localStorage` do navegador**. Isso funciona sozinho, mas é
@@ -169,6 +193,7 @@ js/data-projeto.js    325 cartões de Projeto de Software (Arquitetura, SOLID 1 
 js/resumos-gpms.js    resumos em linguagem simples das aulas de GPMS
 js/resumos-redes.js   resumos em linguagem simples das aulas de Redes
 js/resumos-projeto.js resumos em linguagem simples das aulas de Projeto de Software
+js/quiz-redes.js      questões de múltipla escolha (transporte e rede)
 js/sync.js            leitura/escrita do JSON no repositório (API do GitHub)
 js/app.js             agendador SM-2, telas e persistência
 dados/progresso.json  progresso sincronizado
