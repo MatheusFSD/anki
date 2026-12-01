@@ -1143,7 +1143,8 @@ Teste de envio de correio.</pre>
   const itens = aula.cards.map(c => {
     // a pergunta começa com o número do exercício em negrito: "<b>R2.</b> ..."
     const m = c.q.match(/^<b>(.*?)\.<\/b>(?:<br>|\s)*([\s\S]*)$/);
-    return `<h4>${m ? m[1] : c.t}</h4><p><i>${m ? m[2] : c.q}</i></p><div style="margin:0 0 14px">${c.a}</div>`;
+    const fig = typeof figHTML === "function" ? figHTML(id, c.t) : "";   // figura do exercício (js/figuras.js)
+    return `<h4>${m ? m[1] : c.t}</h4><p><i>${m ? m[2] : c.q}</i></p>${fig}<div style="margin:0 0 14px">${c.a}</div>`;
   }).join("");
   RESUMOS_REDES[id] = {
     resumo,

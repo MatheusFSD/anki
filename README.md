@@ -194,6 +194,8 @@ js/resumos-gpms.js    resumos em linguagem simples das aulas de GPMS
 js/resumos-redes.js   resumos em linguagem simples das aulas de Redes
 js/resumos-projeto.js resumos em linguagem simples das aulas de Projeto de Software
 js/quiz-redes.js      questões de múltipla escolha (transporte e rede)
+js/figuras.js         liga cada exercício à sua figura (cartão, página e múltipla escolha)
+img/                  figuras dos exercícios (recortes do livro e dos PDFs, e um SVG desenhado)
 js/sync.js            leitura/escrita do JSON no repositório (API do GitHub)
 js/app.js             agendador SM-2, telas e persistência
 dados/progresso.json  progresso sincronizado
@@ -228,3 +230,17 @@ Em `js/resumos-gpms.js`, a chave é o `id` da aula em `data-gpms.js` (ex.: `"gpm
 O `html` aceita `<h3>`, `<h4>`, `<p>`, listas, `<table>`, `<code>` e `<pre>`. Dentro de um `<pre>`,
 escreva a barra invertida em dobro (`\\`), por causa dos *template literals*. Para outra matéria,
 crie um arquivo parecido e ligue-o em `app.js` e no `index.html` do mesmo jeito que `RESUMOS_GPMS`, `RESUMOS_REDES` e `RESUMOS_PROJETO`.
+
+### Figuras dos exercícios
+
+Exercícios que dependem de uma figura (a rede do P4, o gráfico do TCP no P40, o grafo do Git…) mostram a
+imagem logo abaixo da pergunta, no **cartão**, na **página de perguntas e respostas** e na **múltipla escolha**.
+Toque na figura para abri-la em tamanho maior. As imagens ficam em `img/` e a ligação está em `js/figuras.js`:
+
+```js
+"redes-k4|P4": { src:"img/k4-p4.png", w:900, h:378, alt:"Descrição da figura", leg:"Legenda" }
+```
+
+A chave é o `id` da aula + `|` + o rótulo do exercício (o `t` do cartão). O "a/b" e o que vem entre
+parênteses são ignorados: `P4 (a, b)` e `P4 (c, d)` usam a mesma figura. Como o texto dos cartões não muda,
+o progresso de estudo é mantido.

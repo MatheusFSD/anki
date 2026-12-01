@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 330" width="520" height="330" font-family="Arial, Helvetica, sans-serif">
+  <rect width="520" height="330" fill="#ffffff"/>
+  <g stroke="#2b2b2b" stroke-width="3" stroke-linecap="round">
+    <line x1="90"  y1="150" x2="250" y2="50"/>
+    <line x1="90"  y1="150" x2="250" y2="250"/>
+    <line x1="250" y1="50"  x2="250" y2="250"/>
+    <line x1="250" y1="50"  x2="410" y2="150"/>
+    <line x1="250" y1="250" x2="410" y2="150"/>
+  </g>
+  <g font-size="21" font-weight="bold" fill="#1a1a1a" text-anchor="middle" stroke="#ffffff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+    <text x="156" y="88">4</text>
+    <text x="156" y="222">50</text>
+    <text x="269" y="157">3</text>
+    <text x="344" y="88">1</text>
+    <text x="344" y="222">1</text>
+  </g>
+  <g fill="#e3eefb" stroke="#2b5d9b" stroke-width="3">
+    <circle cx="90"  cy="150" r="26"/>
+    <circle cx="250" cy="50"  r="26"/>
+    <circle cx="250" cy="250" r="26"/>
+    <circle cx="410" cy="150" r="26"/>
+  </g>
+  <g font-size="24" font-weight="bold" fill="#17407a" text-anchor="middle">
+    <text x="90"  y="158">x</text>
+    <text x="250" y="58">y</text>
+    <text x="250" y="258">z</text>
+    <text x="410" y="158">w</text>
+  </g>
+  <text x="260" y="312" font-size="14" fill="#666666" text-anchor="middle" font-style="italic">No item (b), o custo do enlace x–y sobe de 4 para 60.</text>
+</svg>

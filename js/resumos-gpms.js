@@ -1020,9 +1020,7 @@ if (peso &lt;= LIMITE_PESO)
 
 <h4>Questão 4 — O grafo do Git</h4>
 <p><i>Dado o repositório abaixo, qual o resultado das operações 1 a 13?</i></p>
-<pre>A-B-C-E-G-H-I   main
-   \   /
-    D-F-J       1.x</pre>
+${typeof figHTML === "function" ? figHTML("gpms-a14", "GC · Questão 4") : ""}
 <p>Tags: <b>1.0</b> em B, <b>1.1</b> em D, <b>1.2</b> em F, <b>1.3</b> em J, <b>2.0</b> em G. O commit G é o <b>merge</b> de E e F. O ramo <b>main</b> aponta para I e o <b>1.x</b> para J.</p>
 <table>
 <tr><th>#</th><th>Operação</th><th>Resultado</th></tr>

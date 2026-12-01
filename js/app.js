@@ -561,6 +561,7 @@ function drawStudy(animar){
       </div>
       <div class="qa">
         <div class="q">${c.q}</div>
+        ${figHTML(c.lessonId, c.t)}
         ${Q.revealed ? `<div class="divider"></div><div class="a">${c.a}</div>` : ""}
       </div>
     </div>`;
@@ -735,6 +736,7 @@ function drawQuiz(animar){
       </div>
       <div class="qa">
         <div class="q">${x.q}</div>
+        ${figHTML(x.lessonId, x.t)}
         <div class="opts">
           ${MQ.ops.map((o, i) => `<button class="opt" data-act="opt" data-i="${i}">
             <b>${LETRAS[i]}</b><span>${o.txt}</span></button>`).join("")}

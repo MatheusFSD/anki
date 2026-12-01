@@ -665,3 +665,10 @@ a{color:var(--ink);text-decoration:none}
 .veredito.err{color:var(--danger)}
 @media (hover:hover){ .opt:not(:disabled):hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shadow-ink)} }
 @media (prefers-reduced-motion:reduce){ .opt{transition:none} }
+
+/* figuras dos exercícios (cartão, página de perguntas e respostas e múltipla escolha) */
+.fig{margin:12px 0 14px;text-align:center}
+.fig a{display:block;line-height:0}
+.fig img{display:inline-block;max-width:100%;height:auto;box-sizing:border-box;background:#fff;
+  border:3px solid var(--panel-border);border-radius:var(--radius-md);padding:6px}
+.fig figcaption{margin-top:6px;font-size:12.5px;line-height:1.4;color:var(--ink-dim)}
