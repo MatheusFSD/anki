@@ -1125,6 +1125,9 @@ Teste de envio de correio.</pre>
 /* Páginas de perguntas e respostas (exercícios): montadas a partir dos próprios
    cartões de data-redes.js, para não repetir o texto. Corrigir o cartão corrige a página. */
 [
+  { id: "redes-k3",
+    resumo: "Os exercícios sugeridos do capítulo 3 do Kurose (camada de transporte): UDP, portas e sockets, TCP, controle de fluxo e de congestionamento.",
+    intro: "Exercícios sugeridos do <b>capítulo 3</b>, camada de transporte: revisão R1, R3, R4, R6, R7, R8 e R14 a R18; problemas P5, P14, P25 a P28 e P40. O gráfico do P40 (Figura 3.58) está descrito em texto." },
   { id: "redes-k4",
     resumo: "Os exercícios sugeridos do capítulo 4 do Kurose, de revisão e problemas, cada um com a pergunta e a resposta explicada.",
     intro: "Exercícios sugeridos do <b>capítulo 4</b> (6ª edição): revisão R2, R3, R8 a R13, R16, R17 e R23; problemas P4, P6, P10 a P13, P15, P17, P19, P20, P23, P28, P30 e P34. O que as figuras do livro mostram está descrito em texto." },
