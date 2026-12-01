@@ -14,6 +14,10 @@ if (typeof RESUMOS_REDES !== "undefined"){
 if (typeof RESUMOS_PROJETO !== "undefined"){
   for (const l of PROJETO.lessons) if (RESUMOS_PROJETO[l.id]) l.resumo = RESUMOS_PROJETO[l.id];
 }
+// múltipla escolha: algumas aulas de exercícios têm questões com alternativas
+if (typeof QUIZ_REDES !== "undefined"){
+  for (const l of REDES.lessons) if (QUIZ_REDES[l.id]) l.quiz = QUIZ_REDES[l.id];
+}
 const STORE_KEY = "ankiuff.progress.v1";
 const CFG_KEY   = "ankiuff.config.v1";
 const DAY = 86400000;
@@ -230,7 +234,7 @@ const reduced = () => typeof matchMedia === "function" && matchMedia("(prefers-r
 function buzz(ms){ try{ navigator.vibrate && navigator.vibrate(ms); }catch(e){} }
 
 /* profundidade das telas, para saber se a transição vai ou volta */
-const DEPTH = { home:0, subject:1, study:2, read:2 };
+const DEPTH = { home:0, subject:1, study:2, read:2, quiz:2 };
 
 function go(view, opts){
   const back = DEPTH[view] < DEPTH[VIEW];
@@ -243,6 +247,7 @@ function go(view, opts){
   if (view === "subject") renderSubject(opts.sid);
   if (view === "study")   startStudy(opts);
   if (view === "read")    renderRead(opts.id);
+  if (view === "quiz")    startQuiz(opts);
   el.classList.add(back ? "nav-back" : "nav-fwd");
 }
 
@@ -377,6 +382,12 @@ function renderSubject(sid){
       data-act="study" data-scope="subject" data-id="${sid}">Estudar a matéria toda</button></div>`;
   }
 
+  const nQuiz = s.lessons.reduce((n, l) => n + (l.quiz ? l.quiz.length : 0), 0);
+  if (nQuiz){
+    h += `<div style="margin:10px 0 4px"><button class="btn" data-act="quiz" data-scope="subject" data-id="${sid}">
+      🎯 Múltipla escolha · todos os exercícios (${nQuiz})</button></div>`;
+  }
+
   // abas: só aparecem quando a matéria tem pelo menos um resumo escrito
   if (temResumos){
     h += `
@@ -428,6 +439,7 @@ function lessonsList(s){
         ${!pend ? `<span class="badge">em dia</span>` : ""}
       </div>
       ${l.resumo ? `<button class="btn small" style="margin-bottom:10px" data-act="read" data-id="${l.id}">📖 Ler o resumo · ${readMin(l)} min</button>` : ""}
+      ${l.quiz ? `<button class="btn small" style="margin-bottom:10px" data-act="quiz" data-scope="lesson" data-id="${l.id}">🎯 Múltipla escolha · ${l.quiz.length} questões</button>` : ""}
       <div class="btnrow">
         <button class="btn small ${pend ? "primary" : ""}" style="--c1:${s.cor};--c2:${s.cor2}"
           data-act="study" data-scope="lesson" data-id="${l.id}">${pend ? "Estudar ("+pend+")" : "Estudar"}</button>
@@ -664,6 +676,146 @@ function confetti(){
   setTimeout(() => box.remove(), 3600);
 }
 
+/* ---------- MÚLTIPLA ESCOLHA ----------
+   Uma lista que vai passando e nunca acaba: ao terminar, embaralha de novo
+   e começa outra rodada. Questão errada volta poucas questões depois. */
+let MQ = null;
+const LETRAS = ["A","B","C","D","E"];
+const REVOLTA = 3;          // quantas questões depois uma errada reaparece
+
+function startQuiz(o){
+  let lessons, titulo, sub;
+  if (o.scope === "lesson"){
+    const l = LESSON[o.id];
+    lessons = [l]; titulo = l.subject.nome + " · " + l.nome; sub = "Múltipla escolha";
+  } else {
+    const s = SUBJ[o.id];
+    lessons = s.lessons.filter(l => l.quiz); titulo = s.nome; sub = "Múltipla escolha · todos os exercícios";
+  }
+  const s = lessons[0].subject;
+  const itens = lessons.flatMap(l => l.quiz.map(x => Object.assign({ lessonId:l.id }, x)));
+  MQ = { itens, fila:shuffle(itens.map((_, i) => i)), i:0, rodada:1,
+         escolha:null, ops:null, acertos:0, erros:0, seq:0, melhorSeq:0, de:new Set(),
+         cor:s.cor, cor2:s.cor2, origem:{ view:"subject", sid:s.id }, inicio:Date.now() };
+  setTop({ title:titulo, sub, back:"quiz-close" });
+  drawQuiz(true);
+}
+
+function drawQuiz(animar){
+  if (MQ.i >= MQ.fila.length){                 // fim da lista: nova rodada
+    MQ.rodada++;
+    MQ.fila = shuffle(MQ.itens.map((_, i) => i));
+    MQ.i = 0; MQ.de.clear();
+    toast("Rodada " + MQ.rodada + " · embaralhado de novo");
+  }
+  const k = MQ.fila[MQ.i];
+  const x = MQ.itens[k];
+  MQ.escolha = null;
+  MQ.ops = shuffle([{ txt:x.ok, certa:true }, ...x.no.map(t => ({ txt:t, certa:false }))]);
+  const deNovo = MQ.de.has(MQ.i);
+  const total = MQ.acertos + MQ.erros;
+  const pct = MQ.fila.length ? Math.round(MQ.i / MQ.fila.length * 100) : 0;
+
+  $("#v-quiz").innerHTML = `
+  <div class="studywrap quiz" style="--c1:${MQ.cor};--c2:${MQ.cor2}">
+    <div class="progline">
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="counts">
+        <i class="c-ok" title="acertos">✓ ${MQ.acertos}</i><i class="c-err" title="erros">✗ ${MQ.erros}</i>
+      </div>
+    </div>
+    <div class="quizmeta">Rodada ${MQ.rodada} · questão ${MQ.i + 1} de ${MQ.fila.length}
+      ${total ? ` · ${Math.round(MQ.acertos / total * 100)}% de acerto` : ""}
+      ${MQ.seq >= 3 ? ` · 🔥 ${MQ.seq} seguidas` : ""}</div>
+    <div class="card${animar ? " in" : ""}">
+      <div class="card-head">
+        ${deNovo ? `<span class="chip state-lrn">De novo</span>` : ""}
+        <span class="chip">${LESSON[x.lessonId].nome}</span>
+        <span class="chip topic">${x.t || ""}</span>
+      </div>
+      <div class="qa">
+        <div class="q">${x.q}</div>
+        <div class="opts">
+          ${MQ.ops.map((o, i) => `<button class="opt" data-act="opt" data-i="${i}">
+            <b>${LETRAS[i]}</b><span>${o.txt}</span></button>`).join("")}
+        </div>
+        <div id="q-exp"></div>
+      </div>
+    </div>
+    <div class="answers" id="q-ans"></div>
+    <div class="studyfoot">
+      <button class="linkbtn" data-act="quiz-skip">Pular →</button>
+      <button class="linkbtn" data-act="quiz-end">Encerrar</button>
+    </div>
+  </div>`;
+}
+
+function escolher(i){
+  if (!MQ || MQ.escolha !== null || !MQ.ops[i]) return;
+  MQ.escolha = i;
+  const x = MQ.itens[MQ.fila[MQ.i]];
+  const certa = MQ.ops.findIndex(o => o.certa);
+  const acertou = i === certa;
+  $$(".opt", $("#v-quiz")).forEach((b, j) => {
+    b.disabled = true;
+    if (j === certa) b.classList.add("ok");
+    else if (j === i) b.classList.add("err");
+    else b.classList.add("dim");
+  });
+  if (acertou){ MQ.acertos++; MQ.seq++; MQ.melhorSeq = Math.max(MQ.melhorSeq, MQ.seq); }
+  else {
+    MQ.erros++; MQ.seq = 0;
+    // volta daqui a pouco, para fixar
+    const pos = Math.min(MQ.fila.length, MQ.i + 1 + REVOLTA);
+    MQ.fila.splice(pos, 0, MQ.fila[MQ.i]);
+    MQ.de = new Set([...MQ.de].map(p => p >= pos ? p + 1 : p));
+    MQ.de.add(pos);
+  }
+  $("#q-exp").innerHTML = `<div class="divider"></div>
+    <div class="veredito ${acertou ? "ok" : "err"}">${acertou ? "✓ Certo!" : "✗ Errado — a certa é a " + LETRAS[certa]}</div>
+    <div class="a">${x.ex}</div>`;
+  $("#q-ans").innerHTML = `<button class="btn primary" data-act="quiz-next">Próxima →</button>`;
+  const c = $(".counts", $("#v-quiz"));
+  if (c) c.innerHTML = `<i class="c-ok">✓ ${MQ.acertos}</i><i class="c-err">✗ ${MQ.erros}</i>`;
+  buzz(acertou ? 8 : [8, 40, 8]);
+  const exp = $("#q-exp");
+  if (exp && exp.scrollIntoView) exp.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block:"nearest" });
+}
+
+function proximaQuiz(){
+  const card = $(".card", $("#v-quiz"));
+  const ir = () => { MQ.i++; drawQuiz(true); window.scrollTo(0, 0); };
+  if (!card || reduced()){ ir(); return; }
+  card.classList.add("out-up");
+  setTimeout(ir, 165);
+}
+
+function fimQuiz(){
+  const total = MQ.acertos + MQ.erros;
+  const taxa = total ? Math.round(MQ.acertos / total * 100) : 0;
+  const min = Math.max(1, Math.round((Date.now() - MQ.inicio) / 60000));
+  $("#v-quiz").innerHTML = `
+  <div class="sessionend" style="--c1:${MQ.cor};--c2:${MQ.cor2}">
+    <div class="em">${taxa >= 80 ? "🏆" : taxa >= 60 ? "🎖️" : "🔁"}</div>
+    <h2>Múltipla escolha</h2>
+    <p>${total} ${total === 1 ? "questão respondida" : "questões respondidas"} · melhor sequência: ${MQ.melhorSeq}</p>
+    <div class="stats">
+      <div class="stat"><b>${MQ.acertos}</b><span>Acertos</span></div>
+      <div class="stat"><b>${taxa}%</b><span>Taxa</span></div>
+      <div class="stat"><b>${min}</b><span>Minutos</span></div>
+    </div>
+    <div class="btnrow">
+      <button class="btn" data-act="quiz-continue">Continuar</button>
+      <button class="btn primary" data-act="quiz-close">Voltar</button>
+    </div>
+  </div>`;
+  if (total > 0 && taxa >= 60) confetti();
+}
+function fecharQuiz(){
+  const o = (MQ && MQ.origem) || { view:"home" };
+  go(o.view, { sid:o.sid });
+}
+
 /* ---------- topbar ---------- */
 function setTop({ title, sub, back }){
   const tt = $("#tb-title");
@@ -686,6 +838,7 @@ document.addEventListener("click", e => {
     const to = t.dataset.to;
     if (to === "close") finishStudy();
     else if (to === "read-close") closeRead();
+    else if (to === "quiz-close") fecharQuiz();
     else go(to);
     return;
   }
@@ -709,6 +862,13 @@ document.addEventListener("click", e => {
       renderSubjBody(SUBJ[SUBJ_ATUAL]);
       break;
     case "read":     go("read", { id:t.dataset.id }); break;
+    case "quiz":     go("quiz", { scope:t.dataset.scope, id:t.dataset.id }); break;
+    case "opt":      escolher(+t.dataset.i); break;
+    case "quiz-next": proximaQuiz(); break;
+    case "quiz-skip": proximaQuiz(); break;
+    case "quiz-end":  fimQuiz(); break;
+    case "quiz-continue": if (MQ.escolha !== null) MQ.i++; drawQuiz(true); break;
+    case "quiz-close": fecharQuiz(); break;
     case "reveal":   revealAnswer(); break;
     case "skip":
       slideOut("out-up", () => { Q.i++; Q.revealed = false; drawStudy(true); });
@@ -769,6 +929,15 @@ function finishStudy(){
 document.addEventListener("keydown", e => {
   if ($("#sheet").classList.contains("on")) return;
   if (VIEW === "read" && e.key === "Escape"){ closeRead(); return; }
+  if (VIEW === "quiz" && MQ){
+    if (!$(".opts", $("#v-quiz"))){ if (e.key === "Escape") fecharQuiz(); return; }   // tela de resumo
+    const k = e.key.toLowerCase();
+    const n = "1234".indexOf(k) >= 0 ? +k - 1 : "abcd".indexOf(k);
+    if (MQ.escolha === null && n >= 0) escolher(n);
+    else if (MQ.escolha !== null && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); proximaQuiz(); }
+    if (e.key === "Escape") fimQuiz();
+    return;
+  }
   if (VIEW !== "study") return;
   if (e.key === " " || e.key === "Enter"){
     e.preventDefault();
