@@ -1136,20 +1136,27 @@ Teste de envio de correio.</pre>
     intro: "Lista de exercícios sobre <b>endereçamento</b> (exercícios 1 a 6)." },
   { id: "redes-l2",
     resumo: "A lista de revisão da camada de rede até o exercício 13: IP, CIDR, opções, fragmentação, ICMP, Bellman-Ford e RIP.",
-    intro: "Lista de revisão da <b>camada de rede</b>, até o exercício 13. Os exercícios <b>3, 5 e 6</b> são os 1, 2 e 3 da lista de <b>Endereçamento</b> e estão na página dela." }
-].forEach(({ id, resumo, intro }) => {
+    intro: "Lista de revisão da <b>camada de rede</b>, até o exercício 13. Os exercícios <b>3, 5 e 6</b> são os 1, 2 e 3 da lista de <b>Endereçamento</b> e estão na página dela." },
+  { id: "redes-f1", agrupar: true,
+    resumo: "Folha de consulta com todas as fórmulas e contas das resoluções: binário, máscaras, sub-redes, fragmentação, atrasos, checksum, TCP e vetor de distâncias, cada uma com o jeito de usar.",
+    intro: "Todas as <b>fórmulas e contas</b> usadas nas resoluções de Redes, agrupadas por assunto. Cada item diz <b>como calcular</b>, <b>quando usar</b> e traz um <b>exemplo</b> tirado de um exercício. Comece por <b>Binário</b>: ele sustenta todo o endereçamento.",
+    aviso: "Os exemplos citam os exercícios (R, P e Ex.) das aulas <b>Kurose 1 a 4</b>, <b>Endereçamento</b> e <b>Camada de rede</b>. Os cartões da aula <b>Fórmulas</b> trazem as mesmas perguntas para você treinar." }
+].forEach(({ id, resumo, intro, aviso, agrupar }) => {
   const aula = REDES.lessons.find(l => l.id === id);
   if (!aula) return;
+  let topicoAnterior = null;
   const itens = aula.cards.map(c => {
-    // a pergunta começa com o número do exercício em negrito: "<b>R2.</b> ..."
+    // a pergunta começa com o número do exercício (ou o título) em negrito: "<b>R2.</b> ..."
     const m = c.q.match(/^<b>(.*?)\.<\/b>(?:<br>|\s)*([\s\S]*)$/);
     const fig = typeof figHTML === "function" ? figHTML(id, c.t) : "";   // figura do exercício (js/figuras.js)
-    return `<h4>${m ? m[1] : c.t}</h4><p><i>${m ? m[2] : c.q}</i></p>${fig}<div style="margin:0 0 14px">${c.a}</div>`;
+    const cab = agrupar && c.t !== topicoAnterior ? `<h3>${c.t}</h3>` : "";   // página de fórmulas: um bloco por assunto
+    topicoAnterior = c.t;
+    return `${cab}<h4>${m ? m[1] : c.t}</h4><p><i>${m ? m[2] : c.q}</i></p>${fig}<div style="margin:0 0 14px">${c.a}</div>`;
   }).join("");
   RESUMOS_REDES[id] = {
     resumo,
     html: `<h3>Sobre esta página</h3><p>${intro}</p>
-<div class="dica">As respostas são <b>resolução própria</b>, não o gabarito do professor.</div>
-<h3>Perguntas e respostas</h3>${itens}`
+<div class="dica">${aviso || "As respostas são <b>resolução própria</b>, não o gabarito do professor."}</div>
+${agrupar ? "" : "<h3>Perguntas e respostas</h3>"}${itens}`
   };
 });
