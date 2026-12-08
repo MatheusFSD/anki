@@ -9,7 +9,7 @@ linguagem simples**, com exemplos do dia a dia, na aba **Resumos** (veja [abaixo
 | Matéria | Código | Aulas | Cartões | Resumos |
 |---|---|---|---|---|
 | Gerência de Projetos e Manutenção de Software | TCC00363 | 17 | 358 | Aulas 8 a 14 |
-| Redes de Computadores para Sistemas de Informação | TCC00359 | 15 | 363 | 8 aulas (slides), 4 páginas de exercícios e 1 folha de fórmulas |
+| Redes de Computadores para Sistemas de Informação | TCC00359 | 15 | 363 | 8 aulas (slides), 6 páginas de exercícios e 1 folha de fórmulas |
 | Projeto de Software | TCC00338 | 7 | 325 | 7 (todas as aulas) |
 
 ## Como funciona
@@ -49,7 +49,7 @@ Manutenção de Software (aulas 12 e 13) e a **revisão da aula 14**, que é uma
 com os 20 exercícios resolvidos (os slides trazem só os enunciados; as respostas são resolução própria).
 
 Em **Redes** há resumo das 8 aulas de slides: aulas 1–3, 4–5, 6, 7, 8–10, 11–14, 15 e 16.
-Os resumos das aulas foram escritos a partir do texto dos slides. Há também **4 páginas de perguntas e respostas**, montadas pelo app a partir dos próprios cartões: os exercícios sugeridos dos **capítulos 3 e 4 do Kurose** (6ª ed.), a lista de **Endereçamento** e a lista de **Camada de rede** (exercícios 1 a 13). As respostas são resolução própria. Kurose caps. 1 e 2 ficam só como cartões. A aula **Fórmulas** (54 cartões) reúne as fórmulas e contas das resoluções — binário, máscaras, sub-redes, fragmentação, atrasos, TCP e vetor de distâncias — e a página dela, na aba Resumos, serve de folha de consulta.
+Os resumos das aulas foram escritos a partir do texto dos slides. Há também **6 páginas de perguntas e respostas**, montadas pelo app a partir dos próprios cartões: os exercícios sugeridos dos **capítulos 1 a 4 do Kurose** (6ª ed.), a lista de **Endereçamento** e a lista de **Camada de rede** (exercícios 1 a 13). As respostas são resolução própria. A aula **Fórmulas** (54 cartões) reúne as fórmulas e contas das resoluções — binário, máscaras, sub-redes, fragmentação, atrasos, TCP e vetor de distâncias — e a página dela, na aba Resumos, serve de folha de consulta.
 
 Em **Projeto de Software** há resumo das 7 aulas: **Arquitetura 1** (requisitos arquiteturais, cenários de
 qualidade, ISO 25010, táticas), **Arquitetura 2** (estilos, trade-offs, visões 4+1, ADRs e o
@@ -69,11 +69,11 @@ Quadrado × Retângulo e o projeto por contrato no LSP, DIP × injeção de depe
 
 ## Múltipla escolha
 
-Os exercícios de **camada de transporte e de rede** em Redes também têm um modo de **múltipla escolha**
-(65 questões): Kurose 3 (23), Kurose 4 (19), Endereçamento (9) e Camada de rede (14).
+Redes tem um modo de **múltipla escolha** com **144 questões**: as aulas de slides 1–3 (15), 4–5 (14), 6 (13) e 7 (12),
+os exercícios do Kurose 1 (12), 2 (13), 3 (23) e 4 (19) e as listas de Endereçamento (9) e Camada de rede (14). Os resumos das aulas 1 a 7 terminam com uma seção **Para decorar (revisão rápida)**.
 
 - Em cada uma dessas aulas aparece o botão **🎯 Múltipla escolha**; no topo da matéria há
-  **🎯 Múltipla escolha · todos os exercícios**, que mistura as quatro listas
+  **🎯 Múltipla escolha · todas as questões**, que mistura todas
 - Ao clicar numa alternativa, a certa fica verde, a escolhida (se errada) fica vermelha e aparece a
   **explicação** da resposta. Depois é só ir para a **Próxima**
 - A lista **não acaba**: ao chegar ao fim, embaralha de novo e começa outra rodada
@@ -193,7 +193,7 @@ js/data-projeto.js    325 cartões de Projeto de Software (Arquitetura, SOLID 1 
 js/resumos-gpms.js    resumos em linguagem simples das aulas de GPMS
 js/resumos-redes.js   resumos em linguagem simples das aulas de Redes
 js/resumos-projeto.js resumos em linguagem simples das aulas de Projeto de Software
-js/quiz-redes.js      questões de múltipla escolha (transporte e rede)
+js/quiz-redes.js      questões de múltipla escolha (aulas 1 a 7, Kurose 1 a 4 e listas)
 js/figuras.js         liga cada exercício à sua figura (cartão, página e múltipla escolha)
 img/                  figuras dos exercícios (recortes do livro e dos PDFs, e um SVG desenhado)
 js/sync.js            leitura/escrita do JSON no repositório (API do GitHub)

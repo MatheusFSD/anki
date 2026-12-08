@@ -385,7 +385,7 @@ function renderSubject(sid){
   const nQuiz = s.lessons.reduce((n, l) => n + (l.quiz ? l.quiz.length : 0), 0);
   if (nQuiz){
     h += `<div style="margin:10px 0 4px"><button class="btn" data-act="quiz" data-scope="subject" data-id="${sid}">
-      🎯 Múltipla escolha · todos os exercícios (${nQuiz})</button></div>`;
+      🎯 Múltipla escolha · todas as questões (${nQuiz})</button></div>`;
   }
 
   // abas: só aparecem quando a matéria tem pelo menos um resumo escrito
@@ -691,7 +691,7 @@ function startQuiz(o){
     lessons = [l]; titulo = l.subject.nome + " · " + l.nome; sub = "Múltipla escolha";
   } else {
     const s = SUBJ[o.id];
-    lessons = s.lessons.filter(l => l.quiz); titulo = s.nome; sub = "Múltipla escolha · todos os exercícios";
+    lessons = s.lessons.filter(l => l.quiz); titulo = s.nome; sub = "Múltipla escolha · todas as questões";
   }
   const s = lessons[0].subject;
   const itens = lessons.flatMap(l => l.quiz.map(x => Object.assign({ lessonId:l.id }, x)));

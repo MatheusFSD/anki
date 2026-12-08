@@ -672,3 +672,7 @@ a{color:var(--ink);text-decoration:none}
 .fig img{display:inline-block;max-width:100%;height:auto;box-sizing:border-box;background:#fff;
   border:3px solid var(--panel-border);border-radius:var(--radius-md);padding:6px}
 .fig figcaption{margin-top:6px;font-size:12.5px;line-height:1.4;color:var(--ink-dim)}
+
+/* caixa "Para decorar" nas respostas dos exercícios e fórmulas */
+.decore{display:block;margin-top:12px;padding:8px 11px;border-left:5px solid var(--gold);
+  background:var(--panel-soft);border-radius:6px;font-weight:600;line-height:1.45}

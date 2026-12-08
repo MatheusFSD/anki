@@ -1125,6 +1125,12 @@ Teste de envio de correio.</pre>
 /* Páginas de perguntas e respostas (exercícios): montadas a partir dos próprios
    cartões de data-redes.js, para não repetir o texto. Corrigir o cartão corrige a página. */
 [
+  { id: "redes-k1",
+    resumo: "Os exercícios do capítulo 1 do Kurose: borda e núcleo, comutação, atrasos, vazão e camadas.",
+    intro: "Exercícios do <b>capítulo 1</b> (6ª edição) da lista do professor: revisão R1, R9, R11 a R13, R16, R18, R19 e R22 a R25; problemas P3, P6, P7, P8, P18, P24 e P25." },
+  { id: "redes-k2",
+    resumo: "Os exercícios do capítulo 2 do Kurose: TCP x UDP, HTTP, cookies, cache, e-mail, DNS e P2P.",
+    intro: "Exercícios do <b>capítulo 2</b> (6ª edição) da lista do professor: revisão R6, R11 a R13, R16, R18 a R21 e R23; problemas P1, P4, P5, P7, P8, P19, P20, P26 e P28." },
   { id: "redes-k3",
     resumo: "Os exercícios sugeridos do capítulo 3 do Kurose (camada de transporte): UDP, portas e sockets, TCP, controle de fluxo e de congestionamento.",
     intro: "Exercícios sugeridos do <b>capítulo 3</b>, camada de transporte: revisão R1, R3, R4, R6, R7, R8 e R14 a R18; problemas P5, P14, P25 a P28 e P40. O gráfico do P40 (Figura 3.58) está descrito em texto." },
@@ -1160,3 +1166,57 @@ Teste de envio de correio.</pre>
 ${agrupar ? "" : "<h3>Perguntas e respostas</h3>"}${itens}`
   };
 });
+
+/* Revisão rápida para a prova (aulas 1 a 7), tirada dos slides: vai no fim de cada resumo. */
+const REVISAO_INICIO = {
+"redes-a123": `<ul>
+<li><b>Protocolo</b> = formato e ordem das mensagens + ações ao enviar, receber e em outros eventos.</li>
+<li><b>Camadas</b> reduzem a complexidade. <b>Protocolo</b> = entre pares (mesmo nível, máquinas diferentes); <b>interface</b> = entre vizinhas (mesma máquina).</li>
+<li><b>OSI</b>: 7 camadas (física, enlace, rede, transporte, sessão, apresentação, aplicação), só referência. <b>TCP/IP</b>: 5 camadas, define os protocolos.</li>
+<li>Unidades: <b>mensagem → segmento → datagrama → quadro → bits</b>.</li>
+<li>Transporte = <b>fim a fim</b>; enlace = <b>salto a salto</b>. Switch vai até o enlace; roteador, até a rede.</li>
+<li><b>PAN</b> Bluetooth · <b>LAN</b> Ethernet · <b>MAN</b> TV a cabo · <b>WAN</b> ATM (taxa menor, atraso maior que a LAN).</li>
+<li>Topologias: <b>malha</b> (WAN; completa = sem roteamento, cara), <b>estrela</b> (depende do nó central), <b>anel</b> e <b>barramento</b> (LAN; precisam controle de acesso ao meio).</li>
+<li>Internet = <b>rede de redes</b>: hosts, enlaces, roteadores e ISPs. <b>Borda</b> = aplicações e acesso; <b>núcleo</b> = roteadores.</li>
+<li>Serviços: transferência <b>confiável</b> e de <b>melhor esforço</b>.</li>
+<li>História: <b>Sputnik</b> (1957) → <b>ARPA</b> (1958) → proposta de 1964 com topologia distribuída e <b>comutação de pacotes</b>.</li>
+</ul>`,
+"redes-a45": `<ul>
+<li>Aplicações rodam <b>só nos sistemas finais</b>.</li>
+<li><b>Cliente-servidor</b>: servidor sempre ligado, endereço conhecido. <b>CDN</b> replica o conteúdo perto do cliente (ex.: Akamai).</li>
+<li><b>P2P</b>: escala com os pares; problema = gerenciamento. <b>Híbrida</b> (Skype): servidor localiza, conversa é direta.</li>
+<li>Requisitos: <b>perdas</b>, <b>banda</b> (elástica ou mínima), <b>atraso</b>, <b>segurança</b>.</li>
+<li><b>TCP</b>: conexão, confiável, controle de fluxo e de congestionamento. <b>UDP</b>: nada disso. Nenhum garante tempo ou banda.</li>
+<li><b>HTTP</b>: cliente-servidor, TCP porta <b>80</b>, <b>sem estado</b>.</li>
+<li><b>Não persistente</b>: 2 RTT + transmissão por objeto. <b>Persistente</b> (HTTP/1.1): conexão fica aberta.</li>
+<li>Métodos: GET, HEAD, POST, PUT, DELETE, TRACE, OPTIONS, CONNECT. Códigos: <b>200, 301, 400, 404, 505</b>.</li>
+<li><b>GET condicional</b>: If-modified-since → <b>304 Not Modified</b>.</li>
+<li><b>Cookies</b> guardam estado (4 partes). <b>Proxy</b> responde sem ir à origem; depende da taxa de acerto.</li>
+</ul>`,
+"redes-a6": `<ul>
+<li>Correio: <b>agente de usuário</b>, <b>servidor</b>, <b>SMTP</b> (entre servidores) e <b>protocolo de acesso</b> (POP3, IMAP, HTTP).</li>
+<li><b>SMTP</b>: TCP porta <b>25</b>, ASCII de 7 bits, termina com <b>CRLF.CRLF</b>. Comandos: HELO, MAIL FROM, RCPT TO, DATA, QUIT.</li>
+<li><b>HTTP = pull</b>; <b>SMTP = push</b>.</li>
+<li><b>POP3</b>: user/pass, list, retr, dele, quit; sem estado. <b>IMAP</b>: mensagens no servidor, pastas, com estado.</li>
+<li>SMTP <b>não autentica</b> o remetente (spam); SMTP-AUTH ajuda, mas o From: ainda pode ser falso.</li>
+<li><b>DNS</b>: nome ↔ IP, apelidos e distribuição de carga. Distribuído porque centralizado <b>não escala</b>.</li>
+<li>Hierarquia: <b>raiz</b> (13) → <b>TLD</b> (.com, .br) → <b>oficial</b>. O <b>servidor local</b> pergunta por você.</li>
+<li><b>Iterativa</b> = “pergunte àquele”; <b>recursiva</b> = ele busca a resposta.</li>
+<li><b>Cache</b> com prazo (~2 dias) → raiz pouco consultada.</li>
+<li>Registros: <b>A</b> nome→IP · <b>NS</b> servidor oficial · <b>CNAME</b> apelido · <b>MX</b> correio.</li>
+</ul>`,
+"redes-a7": `<ul>
+<li>Rede orientada ao <b>usuário</b> (telnet, FTP, SMTP) × ao <b>conteúdo</b> (P2P, CDN).</li>
+<li>P2P: cada par é <b>cliente e servidor</b>; o problema crítico é a <b>busca</b>.</li>
+<li><b>Diretório central</b> (Napster): busca central, transferência direta; falha única, gargalo, direitos autorais.</li>
+<li><b>Hierarquia</b> (Gnutella): líderes guardam o conteúdo dos filhos.</li>
+<li><b>DHT</b>: (chave, valor); chave vai para o <b>sucessor imediato</b>. Anel = O(N); com atalhos = <b>O(log N)</b>.</li>
+<li><b>Pastry</b>: IDs de 128 bits; mensagem vai ao ID mais próximo da chave.</li>
+<li><b>BitTorrent</b>: pedaços de 256 KB, <b>tracker</b>, .torrent, <b>mais raro primeiro</b>; seeder × leecher.</li>
+<li><b>Olho por olho</b>: até 4 vizinhos, reavalia a cada 10 s, troca o pior a cada 30 s (otimista).</li>
+<li><b>Skype</b>: proprietário, P2P, super-nós guardam o índice; atrás de NAT usa <b>relay</b>.</li>
+</ul>`
+};
+for (const [id, html] of Object.entries(REVISAO_INICIO)) {
+  if (RESUMOS_REDES[id]) RESUMOS_REDES[id].html += `<h3>Para decorar (revisão rápida)</h3>${html}`;
+}
